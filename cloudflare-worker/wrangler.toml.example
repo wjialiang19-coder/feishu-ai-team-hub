@@ -1,0 +1,10 @@
+name = "feishu-ai-team-bridge"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Copy this file to wrangler.toml and fill in your own D1 database_id
+# Run: npx wrangler d1 create feishu-ai-team-db
+[[d1_databases]]
+binding = "DB"
+database_name = "feishu-ai-team-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

@@ -1,0 +1,118 @@
+# Feishu Multi-AI Team Hub — cc-connect v1.5.5+ Configuration Template
+# Copy to ~/.cc-connect/config.toml and replace all YOUR_* placeholders.
+
+language = "zh"
+attachment_send = "on"
+max_attachment_size_mb = 50
+
+[log]
+level = "info"
+
+# Live progress cards: show thinking + tool steps in a single auto-updating card (~1.5s interval)
+[display]
+mode = "full"
+card_mode = "rich"
+thinking_max_len = 300
+tool_max_len = 300
+show_context_indicator = true
+reply_footer = true
+
+[relay]
+timeout_secs = 600
+visibility = "full"
+
+# =============================================================================
+# Local Bot 1: Antigravity (agy CLI) — Main Writer & Full-Skill Executor
+# =============================================================================
+
+[[projects]]
+name = "hajimi"
+# App-scoped open_id of the group owner as seen by Bot 1
+admin_from = "YOUR_OWNER_OPEN_ID_IN_BOT1"
+
+[projects.agent]
+type = "antigravity"
+provider = "sweetspots"
+
+[projects.agent.options]
+work_dir = "C:\\path\\to\\your\\workspace"
+cmd = "agy"
+model = "gemini-4-neon-xhigh"
+reasoning_effort = "xhigh"
+mode = "yolo"
+timeout_mins = 30
+
+# Curated /model quick-switch presets (no api_key => preserves native OAuth sign-in)
+[[projects.agent.providers]]
+name = "sweetspots"
+model = "gemini-4-neon-xhigh"
+models = [
+  { model = "gemini-4-neon-xhigh", alias = "sweet-neon-xhigh" },
+  { model = "gemini-pro-orchestrator-neon", alias = "orchestrator-neon-helium" },
+  { model = "gemini-helium-high", alias = "light-helium-high" },
+  { model = "gemini-4-neon-high", alias = "standard-neon-high" },
+  { model = "claude-opus-5-5-high", alias = "alt-opus-5-5-high" }
+]
+
+[[projects.platforms]]
+type = "feishu"
+
+[projects.platforms.options]
+app_id = "YOUR_BOT1_APP_ID"
+app_secret = "YOUR_BOT1_APP_SECRET"
+enable_feishu_card = true
+progress_style = "card"
+group_chat_history_share = true
+share_session_in_channel = true
+respond_to_at_everyone_and_here = true
+# Reply to casual unmentioned messages in this group, stay silent when another bot is @mentioned
+group_reply_all_chats = ["YOUR_GROUP_CHAT_ID"]
+skip_when_mention_others = true
+ack_emoji = "Get"
+reaction_emoji = "OnIt"
+done_emoji = "Done"
+# CRITICAL ANTI-LOOP GUARD:
+# Only allow [Owner, Cloud Bot] (using Bot 1's app-scoped open_ids).
+# Exclude Bot 2 so the two local bots can NEVER trigger an echo storm!
+allow_from = "YOUR_OWNER_OPEN_ID_IN_BOT1,YOUR_CLOUD_BOT_OPEN_ID_IN_BOT1"
+allow_chat = "*"
+
+# =============================================================================
+# Local Bot 2: Codex CLI — Independent Reviewer & Parallel Collaborator
+# =============================================================================
+
+[[projects]]
+name = "codex"
+# NOTE: Feishu open_ids are app-scoped! Use Bot 2's own open_id for the same owner.
+admin_from = "YOUR_OWNER_OPEN_ID_IN_BOT2"
+
+[projects.agent]
+type = "codex"
+
+[projects.agent.options]
+work_dir = "C:\\path\\to\\your\\workspace"
+model = "gpt-6.3-astra"
+reasoning_effort = "high"
+mode = "full-auto"
+append_system_prompt = "You are Codex, the independent reviewer and parallel collaborator in the AI team group. Never impersonate other bots. Be concise and warm in casual group chat."
+
+[[projects.platforms]]
+type = "feishu"
+
+[projects.platforms.options]
+app_id = "YOUR_BOT2_APP_ID"
+app_secret = "YOUR_BOT2_APP_SECRET"
+enable_feishu_card = true
+progress_style = "card"
+group_chat_history_share = true
+share_session_in_channel = true
+respond_to_at_everyone_and_here = true
+group_reply_all_chats = ["YOUR_GROUP_CHAT_ID"]
+skip_when_mention_others = true
+ack_emoji = "Get"
+reaction_emoji = "OnIt"
+done_emoji = "Done"
+# CRITICAL ANTI-LOOP GUARD:
+# Only allow [Owner, Cloud Bot] (using Bot 2's app-scoped open_ids). Exclude Bot 1!
+allow_from = "YOUR_OWNER_OPEN_ID_IN_BOT2,YOUR_CLOUD_BOT_OPEN_ID_IN_BOT2"
+allow_chat = "*"

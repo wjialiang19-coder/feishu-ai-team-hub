@@ -1,0 +1,17 @@
+# Local secrets & runtime state (NEVER commit)
+*.local.json
+.env
+.env.*
+wrangler.toml
+config.toml
+model_sweet_spots.json
+mirror_state.json
+*.log
+
+# Dependencies & caches
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

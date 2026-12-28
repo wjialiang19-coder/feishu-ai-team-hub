@@ -1,0 +1,13 @@
+{
+  "name": "feishu-ai-team-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Workers Streamable HTTP MCP bridge connecting cloud Meta Muse (or any MCP AI) to a Feishu multi-AI group chat with Card 2.0 hydration and anti-loop guards.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
